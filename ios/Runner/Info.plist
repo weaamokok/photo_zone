@@ -8,6 +8,10 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
 	<string>Photo Zone</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Photo Zone uses the camera to take your progress photos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Photo Zone lets you add existing photos to your progress albums.</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

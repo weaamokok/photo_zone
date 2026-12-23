@@ -1,31 +1,24 @@
-import 'package:firebase_core/firebase_core.dart';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:photo_zone_app/deps.dart';
-import 'package:photo_zone_app/firebase_options.dart';
-import 'package:photo_zone_app/local_storage/src/hive_init.dart';
-import 'package:photo_zone_app/ui/route.dart';
-import 'package:photo_zone_app/utils/theme.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
-void main() async {
+import 'app/app.dart';
+import 'core/core_deps.dart';
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  init();
-  await initializeHive();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
+  final documents = await getApplicationDocumentsDirectory();
+  runApp(
+    ProviderScope(
+      overrides: [
+        CoreDeps.photosDirectory.overrideWithValue(
+          Directory(p.join(documents.path, 'photos')),
+        ),
+      ],
+      child: const PhotoZoneApp(),
+    ),
   );
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp.router(
-      theme: AppTheme.appTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system,
-      routerConfig: router,
-    );
-  }
 }

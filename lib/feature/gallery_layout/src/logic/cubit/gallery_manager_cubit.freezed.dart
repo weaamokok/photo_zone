@@ -24,9 +24,7 @@ mixin _$GalleryManagerState {
   GenericState<HiveCategory> get viewedPhotoCategory =>
       throw _privateConstructorUsedError;
 
-  /// Create a copy of GalleryManagerState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   $GalleryManagerStateCopyWith<GalleryManagerState> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -58,8 +56,6 @@ class _$GalleryManagerStateCopyWithImpl<$Res, $Val extends GalleryManagerState>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of GalleryManagerState
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -93,8 +89,6 @@ class _$GalleryManagerStateCopyWithImpl<$Res, $Val extends GalleryManagerState>
     ) as $Val);
   }
 
-  /// Create a copy of GalleryManagerState
-  /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
   $GenericStateCopyWith<List<HivePhoto>, $Res> get photos {
@@ -103,8 +97,6 @@ class _$GalleryManagerStateCopyWithImpl<$Res, $Val extends GalleryManagerState>
     });
   }
 
-  /// Create a copy of GalleryManagerState
-  /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
   $GenericStateCopyWith<HiveCategory, $Res> get viewedPhotoCategory {
@@ -144,8 +136,6 @@ class __$$GalleryManagerStateImplCopyWithImpl<$Res>
       $Res Function(_$GalleryManagerStateImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of GalleryManagerState
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -239,9 +229,7 @@ class _$GalleryManagerStateImpl implements _GalleryManagerState {
       isSelecting,
       viewedPhotoCategory);
 
-  /// Create a copy of GalleryManagerState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$GalleryManagerStateImplCopyWith<_$GalleryManagerStateImpl> get copyWith =>
@@ -268,11 +256,8 @@ abstract class _GalleryManagerState implements GalleryManagerState {
   bool get isSelecting;
   @override
   GenericState<HiveCategory> get viewedPhotoCategory;
-
-  /// Create a copy of GalleryManagerState
-  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$GalleryManagerStateImplCopyWith<_$GalleryManagerStateImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

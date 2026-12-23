@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:photo_zone/deps.dart';
-import 'package:photo_zone/feature/gallery_layout/src/logic/cubit/gallery_manager_cubit.dart';
-import 'package:photo_zone/feature/gallery_layout/src/widget/add_image_sheet.dart';
-import 'package:photo_zone/local_storage/src/photo_local_database_repo.dart';
+import 'package:photo_zone_app/deps.dart';
+import 'package:photo_zone_app/feature/gallery_layout/src/widget/add_image_sheet.dart';
+
+import '../../../local_storage/src/photo_local_database_repo.dart';
+import 'logic/cubit/gallery_manager_cubit.dart';
 
 class AddImageComposer {
   static Widget makeAddImageSheet() {

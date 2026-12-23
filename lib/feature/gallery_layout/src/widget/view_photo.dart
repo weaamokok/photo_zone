@@ -5,11 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
-import 'package:photo_zone/common/widgets/category_tag.dart';
-import 'package:photo_zone/common/widgets/cirular_icon.dart';
-import 'package:photo_zone/domain_model/hive_image_model.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:photo_zone/feature/gallery_layout/src/logic/cubit/gallery_manager_cubit.dart';
+
+import '../../../../common/widgets/category_tag.dart';
+import '../../../../common/widgets/cirular_icon.dart';
+import '../../../../domain_model/hive_image_model.dart';
+import '../logic/cubit/gallery_manager_cubit.dart';
 
 class ViewPhoto extends StatefulWidget {
   const ViewPhoto({super.key, required this.photos, required this.photoIndex});
@@ -30,8 +32,12 @@ class _ViewPhotoState extends State<ViewPhoto>
   @override
   void initState() {
     super.initState();
-    context.read<GalleryManagerCubit>().getPhotoCategory(
-        categoryKey: widget.photos[widget.photoIndex].categoryId!);
+    final categoryId = widget.photos[widget.photoIndex].categoryId;
+    if (categoryId != null) {
+      context
+          .read<GalleryManagerCubit>()
+          .getPhotoCategory(categoryKey: categoryId);
+    }
   }
 
   @override
@@ -92,12 +98,14 @@ class _ViewPhotoState extends State<ViewPhoto>
                                                             Radius.circular(
                                                                 10))))),
                                         onPressed: () {
-                                          context
-                                              .read<GalleryManagerCubit>()
-                                              .deletePhoto(
-                                                  photoIndex: widget
-                                                      .photos[widget.photoIndex]
-                                                      .key);
+                                          final photoKey = widget
+                                              .photos[widget.photoIndex].key;
+                                          if (photoKey is int) {
+                                            context
+                                                .read<GalleryManagerCubit>()
+                                                .deletePhoto(
+                                                    photoIndex: [photoKey]);
+                                          }
                                           context.pop();
                                         },
                                         child: const Text(
@@ -164,7 +172,8 @@ class _ViewPhotoState extends State<ViewPhoto>
 
 class SlidingPhotoAppBar extends StatelessWidget
     implements PreferredSizeWidget {
-  const SlidingPhotoAppBar({super.key, 
+  const SlidingPhotoAppBar({
+    super.key,
     required this.controller,
     required this.visible,
   });
@@ -177,7 +186,8 @@ class SlidingPhotoAppBar extends StatelessWidget
   Widget build(BuildContext context) {
     visible ? controller.reverse() : controller.forward();
     return SlideTransition(
-      position: Tween<Offset>(begin: Offset.zero, end: const Offset(0, -1)).animate(
+      position:
+          Tween<Offset>(begin: Offset.zero, end: const Offset(0, -1)).animate(
         CurvedAnimation(parent: controller, curve: Curves.fastOutSlowIn),
       ),
       child: AppBar(),

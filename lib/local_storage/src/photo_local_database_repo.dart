@@ -1,10 +1,8 @@
 import 'package:dartz/dartz.dart';
 import 'package:hive/hive.dart';
+import 'package:photo_zone_app/local_storage/local_storage.dart';
 
-import 'package:photo_zone/domain_model/hive_category.dart';
-import 'package:photo_zone/domain_model/hive_image_model.dart';
-import 'package:photo_zone/domain_model/user_model.dart';
-import 'package:photo_zone/local_storage/local_storage.dart';
+import '../../domain_model/domain.dart';
 
 class LocalStorage {
   LocalStorage({

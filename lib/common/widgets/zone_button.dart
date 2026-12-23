@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:photo_zone/utils/theme.dart';
+import '../../utils/theme.dart';
 
 class ZoneButton extends StatelessWidget {
   const ZoneButton(

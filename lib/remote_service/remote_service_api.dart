@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:photo_zone/domain_model/category_model.dart';
+import 'package:photo_zone_app/domain_model/category_model.dart';
 
 class RemoteServiceApi {
   FirebaseFirestore firestore = FirebaseFirestore.instance;
@@ -51,9 +51,8 @@ class RemoteServiceApi {
       return left(e.message!);
     }
   }
-  Future<void>addCategoryLocal({required CategoryModel categoryModel})async{
 
-  }
+  Future<void> addCategoryLocal({required CategoryModel categoryModel}) async {}
 
   Future<Either<String, List<QueryDocumentSnapshot>>> fetchFolders() async {
     // Call the user's CollectionReference to add a new user

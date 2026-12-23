@@ -1,9 +1,9 @@
 import 'package:go_router/go_router.dart';
-import 'package:photo_zone/domain_model/hive_image_model.dart';
-import 'package:photo_zone/feature/gallery_layout/src/galler_layout_composer.dart';
-import 'package:photo_zone/feature/gallery_layout/src/view_photo_composer.dart';
-import 'package:photo_zone/feature/main_layout/src/main_layout_composer.dart';
-import 'package:photo_zone/feature/photo/photo_maker.dart';
+import 'package:photo_zone_app/domain_model/hive_image_model.dart';
+import 'package:photo_zone_app/feature/gallery_layout/src/galler_layout_composer.dart';
+import 'package:photo_zone_app/feature/gallery_layout/src/view_photo_composer.dart';
+import 'package:photo_zone_app/feature/main_layout/src/main_layout_composer.dart';
+import 'package:photo_zone_app/feature/photo/photo_maker.dart';
 
 final router = GoRouter(
   routes: [

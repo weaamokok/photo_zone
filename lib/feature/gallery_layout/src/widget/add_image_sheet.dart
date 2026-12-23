@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:photo_zone/feature/gallery_layout/src/logic/cubit/gallery_manager_cubit.dart';
-import 'package:photo_zone/feature/home/src/home_page.dart';
+
+import '../../../home/src/home_page.dart';
+import '../logic/cubit/gallery_manager_cubit.dart';
 
 class AddImageSheet extends StatelessWidget {
   const AddImageSheet({super.key});
@@ -31,7 +32,6 @@ class AddImageSheet extends StatelessWidget {
                         contentPadding:
                             const EdgeInsets.symmetric(horizontal: 35),
                         hintStyle: const TextStyle(fontSize: 16),
-                        
                         enabledBorder: OutlineInputBorder(
                             borderSide:
                                 const BorderSide(color: Color(0xff282828)),
@@ -48,10 +48,11 @@ class AddImageSheet extends StatelessWidget {
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     childAspectRatio: 2, crossAxisCount: 5),
                 itemBuilder: (context, index) => InkWell(
-                  onTap: () {},
-                  // bloc.selectFolderColor(
-                  //     color: colors[index].toString(),
-                  //     index: index),
+                  onTap: () {
+                    // bloc.selectFolderColor(
+                    //     color: colors[index].toString(),
+                    //     index: index),
+                  },
                   child: Container(
                     height: 5,
                     width: 30,

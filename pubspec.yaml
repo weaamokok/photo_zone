@@ -1,4 +1,4 @@
-name: photo_zone
+name: photo_zone_app
 description: A new Flutter project.
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -79,10 +79,10 @@ dev_dependencies:
 patrol:
   app_name: Photo Zone
   android:
-    package_name: com.photo_zone
+    package_name: com.photo_zone_app
   ios:
-    bundle_id: com.photo_zone
-  
+    bundle_id: com.photo_zone_app
+
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
@@ -115,7 +115,7 @@ flutter:
       fonts:
         - asset: asset/font/ArbFONTS-Cairo-Regular.ttf
         - asset: asset/font/ArbFONTS-Cairo-Bold-1.ttf
-            
+
   #   - family: Trajan Pro
   #     fonts:
   #       - asset: fonts/TrajanPro.ttf

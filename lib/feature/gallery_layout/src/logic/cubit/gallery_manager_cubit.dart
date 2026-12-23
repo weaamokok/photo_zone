@@ -1,9 +1,10 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:photo_zone/domain_model/generic_state.dart';
-import 'package:photo_zone/domain_model/hive_category.dart';
-import 'package:photo_zone/domain_model/hive_image_model.dart';
-import 'package:photo_zone/local_storage/src/photo_local_database_repo.dart';
+
+import '../../../../../domain_model/generic_state.dart';
+import '../../../../../domain_model/hive_category.dart';
+import '../../../../../domain_model/hive_image_model.dart';
+import '../../../../../local_storage/src/photo_local_database_repo.dart';
 
 part 'gallery_manager_state.dart';
 part 'gallery_manager_cubit.freezed.dart';

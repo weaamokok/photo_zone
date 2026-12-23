@@ -22,9 +22,7 @@ mixin _$PhotoState {
   int? get selectedCategory => throw _privateConstructorUsedError;
   GenericState<HivePhoto> get photo => throw _privateConstructorUsedError;
 
-  /// Create a copy of PhotoState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   $PhotoStateCopyWith<PhotoState> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -55,8 +53,6 @@ class _$PhotoStateCopyWithImpl<$Res, $Val extends PhotoState>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of PhotoState
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -85,8 +81,6 @@ class _$PhotoStateCopyWithImpl<$Res, $Val extends PhotoState>
     ) as $Val);
   }
 
-  /// Create a copy of PhotoState
-  /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
   $GenericStateCopyWith<List<HiveCategory>, $Res> get categories {
@@ -96,8 +90,6 @@ class _$PhotoStateCopyWithImpl<$Res, $Val extends PhotoState>
     });
   }
 
-  /// Create a copy of PhotoState
-  /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
   $GenericStateCopyWith<HivePhoto, $Res> get photo {
@@ -135,8 +127,6 @@ class __$$PhotoStateImplCopyWithImpl<$Res>
       _$PhotoStateImpl _value, $Res Function(_$PhotoStateImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of PhotoState
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -207,9 +197,7 @@ class _$PhotoStateImpl implements _PhotoState {
   int get hashCode =>
       Object.hash(runtimeType, categories, isLoading, selectedCategory, photo);
 
-  /// Create a copy of PhotoState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$PhotoStateImplCopyWith<_$PhotoStateImpl> get copyWith =>
@@ -231,11 +219,8 @@ abstract class _PhotoState implements PhotoState {
   int? get selectedCategory;
   @override
   GenericState<HivePhoto> get photo;
-
-  /// Create a copy of PhotoState
-  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$PhotoStateImplCopyWith<_$PhotoStateImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

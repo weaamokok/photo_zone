@@ -5,13 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:photo_zone/common/widgets/cirular_icon.dart';
-import 'package:photo_zone/feature/gallery_layout/src/galler_layout_composer.dart';
-import 'package:photo_zone/feature/home/src/home_composer.dart';
-import 'package:photo_zone/feature/main_layout/src/logic/cubit/main_layout_cubit.dart';
-import 'package:photo_zone/feature/profile_layout/profile_composer.dart';
-import 'package:photo_zone/helpers/image_picker.dart';
-import 'package:photo_zone/ui/route.dart';
+
+import '../../../common/widgets/cirular_icon.dart';
+import '../../../helpers/image_picker.dart';
+import '../../../ui/route.dart';
+import '../../gallery_layout/src/galler_layout_composer.dart';
+import '../../home/src/home_composer.dart';
+import '../../profile_layout/profile_composer.dart';
+import 'logic/cubit/main_layout_cubit.dart';
 
 class MainLayoutPage extends StatelessWidget {
   const MainLayoutPage({super.key});
@@ -33,7 +34,6 @@ class MainLayoutPage extends StatelessWidget {
                 onTap: () async {
                   await selectOrTakePhoto(ImageSource.camera)
                       .then((image) async {
-
                     if (image != null) {
                       final key = await bloc.addPhoto(image: image);
                       key.fold((l) {

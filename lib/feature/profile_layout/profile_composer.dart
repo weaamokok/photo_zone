@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:photo_zone/deps.dart';
-import 'package:photo_zone/feature/gallery_layout/src/logic/cubit/gallery_manager_cubit.dart';
-import 'package:photo_zone/feature/profile_layout/logic/cubit/profile_cubit.dart';
-import 'package:photo_zone/feature/profile_layout/profile_page.dart';
-import 'package:photo_zone/local_storage/src/photo_local_database_repo.dart';
+import 'package:photo_zone_app/feature/profile_layout/profile_page.dart';
+
+import '../../deps.dart';
+import '../../local_storage/src/photo_local_database_repo.dart';
+import '../gallery_layout/src/logic/cubit/gallery_manager_cubit.dart';
+import 'logic/cubit/profile_cubit.dart';
 
 class ProfileComposer {
   static Widget makeProfilePage() {

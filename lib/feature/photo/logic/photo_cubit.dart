@@ -1,10 +1,11 @@
 import 'package:bloc/bloc.dart';
 import 'package:dartz/dartz.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:photo_zone/domain_model/generic_state.dart';
-import 'package:photo_zone/domain_model/hive_category.dart';
-import 'package:photo_zone/domain_model/hive_image_model.dart';
-import 'package:photo_zone/local_storage/src/photo_local_database_repo.dart';
+
+import '../../../domain_model/generic_state.dart';
+import '../../../domain_model/hive_category.dart';
+import '../../../domain_model/hive_image_model.dart';
+import '../../../local_storage/src/photo_local_database_repo.dart';
 
 part 'photo_state.dart';
 part 'photo_cubit.freezed.dart';
@@ -30,7 +31,6 @@ class PhotoCubit extends Cubit<PhotoState> {
         emit(state.copyWith(photo: GenericState.failedProcess(l)));
       },
       (r) {
-
         emit(state.copyWith(photo: GenericState.loaded(r)));
       },
     );
@@ -41,11 +41,9 @@ class PhotoCubit extends Cubit<PhotoState> {
         orElse: () {},
         loaded: (photoModel) {
           final key = photoModel.data.key;
-          
-          final photo = photoModel.data.copyWith(
-            categoryId: state.selectedCategory,
-            id: key
-          );
+
+          final photo = photoModel.data
+              .copyWith(categoryId: state.selectedCategory, id: key);
           localRepo.updatePhoto(
             photoModel: photo,
           );

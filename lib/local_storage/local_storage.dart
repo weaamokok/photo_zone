@@ -1,8 +1,7 @@
 import 'package:hive/hive.dart';
 import 'package:hive_flutter/adapters.dart';
-import 'package:photo_zone/domain_model/hive_category.dart';
-import 'package:photo_zone/domain_model/hive_image_model.dart';
-import 'package:photo_zone/domain_model/user_model.dart';
+
+import '../domain_model/domain.dart';
 
 class LocalStorageSetup {
   LocalStorageSetup(HiveInterface hive) : _hive = hive {

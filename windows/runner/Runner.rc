@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "photo_zone" "\0"
+            VALUE "CompanyName", "photo_zone_app" "\0"
+            VALUE "FileDescription", "photo_zone_app" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "photo_zone" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2024 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "photo_zone.exe" "\0"
-            VALUE "ProductName", "photo_zone" "\0"
+            VALUE "InternalName", "photo_zone_app" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2025 photo_zone_app. All rights reserved." "\0"
+            VALUE "OriginalFilename", "photo_zone_app.exe" "\0"
+            VALUE "ProductName", "photo_zone_app" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

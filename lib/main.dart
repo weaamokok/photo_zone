@@ -1,10 +1,10 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:photo_zone/deps.dart';
-import 'package:photo_zone/firebase_options.dart';
-import 'package:photo_zone/local_storage/src/hive_init.dart';
-import 'package:photo_zone/ui/route.dart';
-import 'package:photo_zone/utils/theme.dart';
+import 'package:photo_zone_app/deps.dart';
+import 'package:photo_zone_app/firebase_options.dart';
+import 'package:photo_zone_app/local_storage/src/hive_init.dart';
+import 'package:photo_zone_app/ui/route.dart';
+import 'package:photo_zone_app/utils/theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

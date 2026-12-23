@@ -5,16 +5,15 @@ import 'package:enefty_icons/enefty_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:photo_zone/common/widgets/cirular_icon.dart';
-import 'package:photo_zone/common/widgets/empty_state_widget.dart';
-import 'package:photo_zone/common/widgets/zone_button.dart';
-import 'package:photo_zone/domain_model/generic_state.dart';
-import 'package:photo_zone/domain_model/user_model.dart';
-import 'package:photo_zone/feature/gallery_layout/src/logic/cubit/gallery_manager_cubit.dart';
-import 'package:photo_zone/feature/profile_layout/logic/cubit/profile_cubit.dart';
-import 'package:photo_zone/feature/profile_layout/logic/cubit/profile_state.dart';
-import 'package:photo_zone/helpers/image_picker.dart';
+import 'package:photo_zone_app/feature/profile_layout/profile.dart';
+
 import 'package:skeletonizer/skeletonizer.dart';
+
+import '../../common/common.dart';
+import '../../domain_model/domain.dart';
+import '../../domain_model/generic_state.dart';
+import '../../helpers/image_picker.dart';
+import '../gallery_layout/gallery_layout.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -101,16 +100,16 @@ class ProfilePage extends StatelessWidget {
                       ),
                     ),
                     IconButton.filled(
-                        onPressed: state.user.isLoaded
-                            ? () async {
+                        onPressed: state.user.isLoading
+                            ? null
+                            : () async {
                                 final image = await selectOrTakePhoto(
                                     ImageSource.gallery);
                                 if (image?.path != null) {
                                   bloc.updateUserProfileImage(
                                       image: image?.path ?? '');
                                 }
-                              }
-                            : null,
+                              },
                         icon: const Icon(EneftyIcons.edit_outline))
                   ],
                 ),

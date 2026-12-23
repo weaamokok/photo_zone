@@ -1,6 +1,6 @@
 import 'package:enefty_icons/enefty_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:photo_zone/domain_model/hive_category.dart';
+import '../../domain_model/hive_category.dart';
 
 class CategoryTag extends StatelessWidget {
   const CategoryTag({super.key, required this.category});
@@ -9,7 +9,8 @@ class CategoryTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsetsDirectional.only(top: 0,
+      padding: const EdgeInsetsDirectional.only(
+        top: 0,
         end: 20,
       ),
       decoration: BoxDecoration(

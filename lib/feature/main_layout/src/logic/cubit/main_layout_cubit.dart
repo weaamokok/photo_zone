@@ -2,8 +2,9 @@ import 'dart:io';
 
 import 'package:bloc/bloc.dart';
 import 'package:dartz/dartz.dart';
-import 'package:photo_zone/domain_model/hive_image_model.dart';
-import 'package:photo_zone/local_storage/src/photo_local_database_repo.dart';
+
+import '../../../../../domain_model/hive_image_model.dart';
+import '../../../../../local_storage/src/photo_local_database_repo.dart';
 
 part 'main_layout_state.dart';
 
@@ -22,7 +23,6 @@ class MainLayoutCubit extends Cubit<MainLayoutState> {
       image: imagePath,
       createdAt: DateTime.now(),
       categoryId: categoryId,
-      
     ));
     return photoKey.fold(
       (l) => Left(Exception(l)),

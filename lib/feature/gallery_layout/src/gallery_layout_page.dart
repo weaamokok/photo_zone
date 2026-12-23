@@ -4,11 +4,12 @@ import 'package:enefty_icons/enefty_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:photo_zone/common/widgets/category_tag.dart';
-import 'package:photo_zone/common/widgets/cirular_icon.dart';
-import 'package:photo_zone/common/widgets/empty_state_widget.dart';
-import 'package:photo_zone/feature/gallery_layout/src/logic/cubit/gallery_manager_cubit.dart';
-import 'package:photo_zone/utils/theme.dart';
+import 'package:photo_zone_app/common/widgets/category_tag.dart';
+
+import '../../../common/widgets/cirular_icon.dart';
+import '../../../common/widgets/empty_state_widget.dart';
+import '../../../utils/theme.dart';
+import 'logic/cubit/gallery_manager_cubit.dart';
 
 class GalleryLayoutPage extends StatefulWidget {
   const GalleryLayoutPage({super.key});

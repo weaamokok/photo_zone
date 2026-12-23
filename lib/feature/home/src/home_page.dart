@@ -6,15 +6,16 @@ import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:photo_zone/common/widgets/cirular_icon.dart';
-import 'package:photo_zone/domain_model/category_model.dart';
-import 'package:photo_zone/feature/gallery_layout/src/galler_layout_composer.dart';
-import 'package:photo_zone/feature/home/src/cubit/add_category_cubit.dart';
-import 'package:photo_zone/feature/home/src/widget/add_category_bottomsheet.dart';
-import 'package:photo_zone/feature/profile_layout/logic/cubit/profile_cubit.dart';
-import 'package:photo_zone/utils/theme.dart';
+import 'package:photo_zone_app/feature/home/src/widget/add_category_bottomsheet.dart';
+
 import 'package:stacked_card_carousel/stacked_card_carousel.dart';
 
+import '../../../common/widgets/cirular_icon.dart';
+import '../../../domain_model/category_model.dart';
+import '../../../utils/theme.dart';
+import '../../gallery_layout/src/galler_layout_composer.dart';
+import '../../profile_layout/logic/cubit/profile_cubit.dart';
+import 'cubit/add_category_cubit.dart';
 import 'cubit/add_category_state.dart';
 
 class HomePage extends StatelessWidget {
@@ -24,8 +25,6 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<AddCategoryCubit, AddCategoryState>(
       builder: (context, state) {
-        final profileCubit = context.read<ProfileCubit>();
-
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -38,14 +37,29 @@ class HomePage extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  CircleAvatar(
-                      radius: 25,
-                      backgroundImage: profileCubit.state.user.maybeMap(
-                        orElse: () => const CachedNetworkImageProvider(
-                            'https://ratedrnb.com/cdn/2020/06/UMI.v1.png'),
-                        loaded: (value) =>
-                            FileImage(File(value.data.image ?? '')),
-                      )),
+                  BlocBuilder<ProfileCubit, ProfileState>(
+                    builder: (context, profileState) {
+                      final imagePath = profileState.user.maybeMap(
+                        loaded: (value) => value.data.image,
+                        orElse: () => null,
+                      );
+                      final resolvedPath = (imagePath != null &&
+                              imagePath.isNotEmpty)
+                          ? imagePath
+                          : (profileState.imageFile != null &&
+                                  profileState.imageFile!.isNotEmpty)
+                              ? profileState.imageFile
+                              : null;
+                      final ImageProvider avatar = resolvedPath != null
+                          ? FileImage(File(resolvedPath))
+                          : const CachedNetworkImageProvider(
+                              'https://ratedrnb.com/cdn/2020/06/UMI.v1.png');
+                      return CircleAvatar(
+                        radius: 25,
+                        backgroundImage: avatar,
+                      );
+                    },
+                  ),
                   Row(
                     children: [
                       CircularIcon(

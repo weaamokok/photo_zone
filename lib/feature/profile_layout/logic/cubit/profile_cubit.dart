@@ -28,19 +28,34 @@ class ProfileCubit extends Cubit<ProfileState> {
     );
   }
 
-  void updateUserProfileImage({required String image}) {
-    print('user state ->${state.user.isLoaded}');
-    if (state.user.isLoaded) {
-      final user = state.user.maybeWhen(
-        orElse: () => null,
-        loaded: (data) => data,
-      );
-      if (user != null) {
-        final updateduser = user.copyWith(image: image);
-        updateUserInfo(user: updateduser);
-      }
-    }
+  void updateUserProfileImage({required String image}) async {
     emit(state.copyWith(imageFile: image));
+    final loadedUser = state.user.maybeWhen(
+      orElse: () => null,
+      loaded: (data) => data,
+    );
+    if (loadedUser != null) {
+      final updatedUser = loadedUser.copyWith(image: image);
+      updateUserInfo(user: updatedUser, navigateBack: false);
+      return;
+    }
+
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final userId = prefs.getInt('userId');
+    if (userId == null) return;
+
+    final response = await localStorage.fetchUserInfo(userId: userId);
+    response.fold(
+      (l) => emit(state.copyWith(user: const GenericState.failedProcess())),
+      (user) {
+        if (user == null) {
+          emit(state.copyWith(user: const GenericState.emptyPage()));
+          return;
+        }
+        final updatedUser = user.copyWith(image: image, id: userId);
+        updateUserInfo(user: updatedUser, navigateBack: false);
+      },
+    );
   }
 
   void fetchUserInfo() async {
@@ -66,15 +81,15 @@ class ProfileCubit extends Cubit<ProfileState> {
     );
   }
 
-  updateUserInfo({required UserHive user}) async {
+  updateUserInfo({required UserHive user, bool navigateBack = true}) async {
     emit(state.copyWith(user: const GenericState.loading()));
 
     final response = await localStorage.updateUserInfo(user: user);
     response.fold(
       (l) => emit(state.copyWith(
           user: const GenericState.failedProcess(), navigateBack: false)),
-      (r) => emit(
-          state.copyWith(user: GenericState.loaded(r), navigateBack: true)),
+      (r) => emit(state.copyWith(
+          user: GenericState.loaded(r), navigateBack: navigateBack)),
     );
   }
 }

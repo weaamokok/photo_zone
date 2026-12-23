@@ -25,8 +25,6 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<AddCategoryCubit, AddCategoryState>(
       builder: (context, state) {
-        final profileCubit = context.read<ProfileCubit>();
-
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -39,14 +37,29 @@ class HomePage extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  CircleAvatar(
-                      radius: 25,
-                      backgroundImage: profileCubit.state.user.maybeMap(
-                        orElse: () => const CachedNetworkImageProvider(
-                            'https://ratedrnb.com/cdn/2020/06/UMI.v1.png'),
-                        loaded: (value) =>
-                            FileImage(File(value.data.image ?? '')),
-                      )),
+                  BlocBuilder<ProfileCubit, ProfileState>(
+                    builder: (context, profileState) {
+                      final imagePath = profileState.user.maybeMap(
+                        loaded: (value) => value.data.image,
+                        orElse: () => null,
+                      );
+                      final resolvedPath = (imagePath != null &&
+                              imagePath.isNotEmpty)
+                          ? imagePath
+                          : (profileState.imageFile != null &&
+                                  profileState.imageFile!.isNotEmpty)
+                              ? profileState.imageFile
+                              : null;
+                      final ImageProvider avatar = resolvedPath != null
+                          ? FileImage(File(resolvedPath))
+                          : const CachedNetworkImageProvider(
+                              'https://ratedrnb.com/cdn/2020/06/UMI.v1.png');
+                      return CircleAvatar(
+                        radius: 25,
+                        backgroundImage: avatar,
+                      );
+                    },
+                  ),
                   Row(
                     children: [
                       CircularIcon(

@@ -15,11 +15,16 @@ class AddCategoryCubit extends Cubit<AddCategoryState> {
             isSubmitting: false,
             isSuccess: false,
             isFailure: false));
+  static const int defaultFolderColor = 0xffB7C9F2;
   final RemoteServiceApi api = RemoteServiceApi();
   final LocalStorage localRepo;
   final TextEditingController categoryNameController = TextEditingController();
   int? folderColor;
   void addCategory() async {
+    final categoryName = categoryNameController.text.trim();
+    if (categoryName.isEmpty) {
+      return;
+    }
     emit(
         state.copyWith(isSubmitting: true, isSuccess: false, isFailure: false));
     //remote
@@ -28,10 +33,8 @@ class AddCategoryCubit extends Cubit<AddCategoryState> {
     //     folderColor: state.selectedColorIndex == 0 ? 0xffB7C9F2 : folderColor);
     final response = await localRepo.addCategory(
         categoryModel: HiveCategory(
-            categoryName: categoryNameController.text,
-            folderColor: state.selectedColorIndex != 0
-                ? folderColor ?? 0xffB7C9F2
-                : 0xffB7C9F2,
+            categoryName: categoryName,
+            folderColor: folderColor ?? defaultFolderColor,
             createdAt: DateTime.now()));
     response.fold(
         (l) => emit(state.copyWith(
@@ -67,10 +70,24 @@ class AddCategoryCubit extends Cubit<AddCategoryState> {
     });
   }
 
-  void selectFolderColor({required String color, required int index}) {
-    String colorCode = color.split('(').last;
-    colorCode = colorCode.split(')').first;
-    folderColor = int.tryParse(colorCode);
+  void selectFolderColor({required Color color, required int index}) {
+    folderColor = color.value;
     emit(state.copyWith(selectedColorIndex: index));
+  }
+
+  void resetForm() {
+    categoryNameController.clear();
+    folderColor = null;
+    emit(state.copyWith(
+        selectedColorIndex: 0,
+        isSubmitting: false,
+        isSuccess: false,
+        isFailure: false));
+  }
+
+  @override
+  Future<void> close() {
+    categoryNameController.dispose();
+    return super.close();
   }
 }

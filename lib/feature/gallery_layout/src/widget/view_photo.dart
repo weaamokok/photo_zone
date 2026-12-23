@@ -98,12 +98,14 @@ class _ViewPhotoState extends State<ViewPhoto>
                                                             Radius.circular(
                                                                 10))))),
                                         onPressed: () {
-                                          context
-                                              .read<GalleryManagerCubit>()
-                                              .deletePhoto(
-                                                  photoIndex: widget
-                                                      .photos[widget.photoIndex]
-                                                      .key);
+                                          final photoKey = widget
+                                              .photos[widget.photoIndex].key;
+                                          if (photoKey is int) {
+                                            context
+                                                .read<GalleryManagerCubit>()
+                                                .deletePhoto(
+                                                    photoIndex: [photoKey]);
+                                          }
                                           context.pop();
                                         },
                                         child: const Text(

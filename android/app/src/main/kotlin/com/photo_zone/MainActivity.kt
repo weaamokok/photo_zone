@@ -1,4 +1,4 @@
-package photo_zone_app.photo_zone_app
+package com.photo_zone
 
 import io.flutter.embedding.android.FlutterActivity
 

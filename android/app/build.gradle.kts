@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "photo_zone_app.photo_zone_app"
+    namespace = "com.photo_zone"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -21,7 +21,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "photo_zone_app.photo_zone_app"
+        applicationId = "com.photo_zone"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

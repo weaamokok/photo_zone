@@ -100,16 +100,16 @@ class ProfilePage extends StatelessWidget {
                       ),
                     ),
                     IconButton.filled(
-                        onPressed: state.user.isLoaded
-                            ? () async {
+                        onPressed: state.user.isLoading
+                            ? null
+                            : () async {
                                 final image = await selectOrTakePhoto(
                                     ImageSource.gallery);
                                 if (image?.path != null) {
                                   bloc.updateUserProfileImage(
                                       image: image?.path ?? '');
                                 }
-                              }
-                            : null,
+                              },
                         icon: const Icon(EneftyIcons.edit_outline))
                   ],
                 ),

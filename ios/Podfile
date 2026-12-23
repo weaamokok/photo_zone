@@ -1,5 +1,5 @@
 # Uncomment this line to define a global platform for your project
-# platform :ios, '12.0'
+ platform :ios, '13.0'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
@@ -43,5 +43,36 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
+    if target.name.include?('BoringSSL-GRPC')
+      target.source_build_phase.files.each do |file|
+        next unless file.settings && file.settings['COMPILER_FLAGS']
+        flags = file.settings['COMPILER_FLAGS'].split
+        flags.delete('-GCC_WARN_INHIBIT_ALL_WARNINGS')
+        file.settings['COMPILER_FLAGS'] = flags.join(' ')
+      end
+    end
+    # Allow non-modular includes used by some Firebase iOS pods.
+    target.build_configurations.each do |config|
+      config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+    end
+  end
+
+  # Xcode 16+ rejects `template` without explicit args in this call.
+  grpc_basic_seq_paths = [
+    File.join(installer.sandbox.root, 'gRPC-Core', 'src', 'core', 'lib',
+              'promise', 'detail', 'basic_seq.h'),
+    File.join(installer.sandbox.root, 'gRPC-C++', 'src', 'core', 'lib',
+              'promise', 'detail', 'basic_seq.h')
+  ]
+  grpc_basic_seq_paths.each do |grpc_basic_seq|
+    next unless File.exist?(grpc_basic_seq)
+    # CocoaPods can mark vendored sources read-only; ensure we can patch.
+    FileUtils.chmod('u+w', grpc_basic_seq) rescue nil
+    contents = File.read(grpc_basic_seq)
+    patched = contents.gsub('Traits::template CallSeqFactory',
+                            'Traits::CallSeqFactory')
+    if patched != contents
+      File.write(grpc_basic_seq, patched)
+    end
   end
 end

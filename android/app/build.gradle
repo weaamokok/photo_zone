@@ -1,86 +1,113 @@
+// ✅ Set Kotlin version at the top level, NOT inside android block
+buildscript {
+    ext {
+        kotlin_version = '2.1.0'
+        compose_compiler_version = '1.5.12'
+        glance_version = '1.1.1'
+
+    }
+}
 plugins {
     id "com.android.application"
     id "kotlin-android"
+    id "org.jetbrains.kotlin.plugin.compose" version "$kotlin_version"
+    // Flutter Gradle Plugin must come last
     id "dev.flutter.flutter-gradle-plugin"
-  
 }
 
-def localProperties = new Properties()
-def localPropertiesFile = rootProject.file('local.properties')
-if (localPropertiesFile.exists()) {
-    localPropertiesFile.withReader('UTF-8') { reader ->
-        localProperties.load(reader)
-    }
-}
-
-def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
-if (flutterVersionCode == null) {
-    flutterVersionCode = '1'
-}
-
-def flutterVersionName = localProperties.getProperty('flutter.versionName')
-if (flutterVersionName == null) {
-    flutterVersionName = '1.0'
-}
 
 android {
-    namespace "com.photo_zone"
-    compileSdkVersion flutter.compileSdkVersion
-    ndkVersion flutter.ndkVersion
+    def keystoreProperties = new Properties()
+    def keystorePropertiesFile = rootProject.file("key.properties")
+    if (keystorePropertiesFile.exists()) {
+        keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+    }
+    namespace = "com.photo_zone"
+    compileSdk = 36
+    ndkVersion = '29.0.13599879'
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled true
+
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
     }
 
     kotlinOptions {
-        jvmTarget = '1.8'
-    }
-
-    sourceSets {
-        main.java.srcDirs += 'src/main/kotlin'
+        jvmTarget = JavaVersion.VERSION_1_8
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId "com.photo_zone"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
+
+        applicationId = "com.photo_znoe"
         minSdkVersion flutter.minSdkVersion
-        targetSdkVersion flutter.targetSdkVersion
-        versionCode flutterVersionCode.toInteger()
-        versionName flutterVersionName
-        multiDexEnabled true
-        testInstrumentationRunner "pl.leancode.patrol.PatrolJUnitRunner"
-        testInstrumentationRunnerArguments clearPackageData: "true"
+        targetSdk = 35
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+    signingConfigs {
+        release {
+            if (System.getenv()["CI"]) { // CI=true is exported by Codemagic
+                storeFile file(System.getenv()["CM_KEYSTORE_PATH"])
+                storePassword System.getenv()["CM_KEYSTORE_PASSWORD"]
+                keyAlias System.getenv()["CM_KEY_ALIAS"]
+                keyPassword System.getenv()["CM_KEY_PASSWORD"]
+            } else {
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+                storePassword keystoreProperties['storePassword']
+            }
+        }
 
     }
-      testOptions {
-    execution "ANDROIDX_TEST_ORCHESTRATOR"
-  }
-
     buildTypes {
         release {
-            crunchPngs false
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig signingConfigs.debug
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+                println "Signing with key.properties"
+            } else {
+                signingConfig signingConfigs.debug
+                println "Signing with debug keys"
+            }
         }
-         debug {
-        minifyEnabled false
-        shrinkResources false
+
     }
+
+    buildFeatures {
+        compose true
+        viewBinding true
     }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion = '1.5.15' // ✅ must match Compose version
+    }
+
 }
 
 flutter {
-    source '../..'
+    source = "../.."
 }
 
 dependencies {
-    implementation platform('com.google.firebase:firebase-bom:32.7.2')
-    implementation 'com.google.firebase:firebase-analytics'
-    implementation 'com.android.support:multidex:2.0.1'
-    androidTestUtil "androidx.test:orchestrator:1.5.1"
+    implementation "androidx.core:core-ktx:1.17.0"
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+
+    // ✅ Required Compose runtime dependencies
+    implementation "androidx.compose.ui:ui:1.9.0"
+    implementation "androidx.compose.material:material:1.9.0"
+    implementation "androidx.compose.ui:ui-tooling-preview:1.9.0"
+    debugImplementation "androidx.compose.ui:ui-tooling:1.9.0"
+    // For AppWidgets support
+    implementation 'androidx.glance:glance-appwidget:1.1.1'
+
+    // For interop APIs with Material 3
+    implementation "androidx.glance:glance-material3:1.1.1"
+
+    // For interop APIs with Material 2
+    implementation "androidx.glance:glance-material:1.1.1"
+
+    implementation 'com.google.code.gson:gson:2.13.1' // Required for home_widget
+
 
 }

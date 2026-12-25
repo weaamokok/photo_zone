@@ -70,6 +70,12 @@ class GalleryPage extends ConsumerWidget {
                     },
                 },
                 actions: [
+                  if (scope is AlbumPhotos && (photos.value?.length ?? 0) >= 2)
+                    IconButton(
+                      icon: const Icon(EneftyIcons.row_horizontal_outline),
+                      tooltip: 'Compare',
+                      onPressed: () => context.push(AppRoutes.compare(scope)),
+                    ),
                   if (album?.value case final album?) _AlbumMenu(album: album),
                 ],
               ),
@@ -143,6 +149,18 @@ class _SelectionBar extends ConsumerWidget implements PreferredSizeWidget {
       ),
       title: Text('$count selected'),
       actions: [
+        if (count == 2)
+          IconButton(
+            icon: const Icon(EneftyIcons.row_horizontal_outline),
+            tooltip: 'Compare these two',
+            onPressed: () {
+              final [first, second] = selected.toList();
+              selection.clear();
+              context.push(
+                AppRoutes.compare(scope, beforeId: first, afterId: second),
+              );
+            },
+          ),
         IconButton(
           icon: const Icon(EneftyIcons.folder_open_outline),
           tooltip: 'Move to album',

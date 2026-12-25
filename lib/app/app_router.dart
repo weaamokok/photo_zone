@@ -6,6 +6,8 @@ import '../core/widgets/state_message.dart';
 import '../domain/domain.dart';
 import '../features/albums/albums_page.dart';
 import '../features/capture/file_photo_page.dart';
+import '../features/compare/compare_controller.dart';
+import '../features/compare/compare_page.dart';
 import '../features/gallery/gallery_page.dart';
 import '../features/shell/shell_page.dart';
 import '../features/viewer/viewer_page.dart';
@@ -52,6 +54,20 @@ GoRouter buildAppRouter({String initialLocation = AppRoutes.albums}) {
           (final scope?, final photoId?) =>
             ViewerPage(scope: scope, initialPhotoId: photoId),
           _ => const _NotFoundPage(),
+        },
+      ),
+      GoRoute(
+        path: '/compare/:scope',
+        builder: (context, state) =>
+            switch (PhotoScope.tryParse(state.pathParameters['scope']!)) {
+          final scope? => ComparePage(
+              request: CompareRequest(
+                scope,
+                beforeId: int.tryParse(state.uri.queryParameters['before'] ?? ''),
+                afterId: int.tryParse(state.uri.queryParameters['after'] ?? ''),
+              ),
+            ),
+          null => const _NotFoundPage(),
         },
       ),
       GoRoute(

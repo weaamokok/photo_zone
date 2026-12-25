@@ -12,6 +12,7 @@ import 'package:photo_zone_app/core/core_deps.dart';
 import 'package:photo_zone_app/core/database/app_database.dart';
 import 'package:photo_zone_app/features/capture/capture_deps.dart';
 import 'package:photo_zone_app/features/capture/photo_source.dart';
+import 'package:photo_zone_app/features/compare/views/slider_view.dart';
 
 /// Stands in for the camera: each pick returns a freshly drawn image in a
 /// temporary file, like the real picker does.
@@ -141,12 +142,24 @@ void main() {
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
 
+    // Compare the first and latest photo, side by side and with the slider.
+    await tester.tap(find.byTooltip('Compare'));
+    await tester.pumpAndSettle();
+    expect(find.text('Same day'), findsOneWidget);
+    expect(find.textContaining('Before ·'), findsWidgets);
+    await shot('08_compare_side_by_side');
+    await tapText('Slider');
+    await tester.drag(find.byType(SliderView), const Offset(-80, 0));
+    await shot('09_compare_slider');
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
     // Back home, the folder knows its timeline.
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('2 photos'), findsOneWidget);
     expect(find.textContaining('Next photo'), findsOneWidget);
-    await shot('08_home_with_album');
+    await shot('10_home_with_album');
 
     // All photos tab, with a selection.
     await tester.tap(find.bySemanticsLabel('All photos'));
@@ -154,7 +167,7 @@ void main() {
     await tester.longPress(find.bySemanticsLabel(RegExp('Photo from')).first);
     await tester.pumpAndSettle();
     expect(find.text('1 selected'), findsOneWidget);
-    await shot('09_all_photos_selecting');
+    await shot('11_all_photos_selecting');
 
     // Stored files are real and outside the picker's directory.
     final stored = photosDir.listSync();

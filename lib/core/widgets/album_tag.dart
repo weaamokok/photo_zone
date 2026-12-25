@@ -15,19 +15,19 @@ class AlbumTag extends StatelessWidget {
     return Container(
       padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 16, 6),
       decoration: BoxDecoration(
-        color: Color(album.color),
+        color: FolderColors.of(context, album.color),
         borderRadius: BorderRadius.circular(25),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(EneftyIcons.folder_2_outline, size: 20, color: folderInk),
+          const Icon(EneftyIcons.folder_2_outline, size: 20, color: FolderColors.ink),
           const SizedBox(width: 8),
           Flexible(
             child: Text(
               album.name,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 15, color: folderInk),
+              style: const TextStyle(fontSize: 15, color: FolderColors.ink),
             ),
           ),
         ],

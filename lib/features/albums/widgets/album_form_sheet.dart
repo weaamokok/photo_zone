@@ -90,8 +90,8 @@ class _AlbumFormSheetState extends ConsumerState<AlbumFormSheet> {
                 for (final color in AlbumPalette.colors)
                   _ColorDot(
                     color: color,
-                    selected: form.color == color,
-                    onTap: () => controller.selectColor(color),
+                    selected: form.color == color.value,
+                    onTap: () => controller.selectColor(color.value),
                   ),
               ],
             ),
@@ -131,7 +131,7 @@ class _ColorDot extends StatelessWidget {
     required this.onTap,
   });
 
-  final int color;
+  final FolderColor color;
   final bool selected;
   final VoidCallback onTap;
 
@@ -140,7 +140,7 @@ class _ColorDot extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: 'Folder color',
+      label: '${color.name} folder',
       child: InkWell(
         onTap: onTap,
         customBorder: const CircleBorder(),
@@ -148,7 +148,7 @@ class _ColorDot extends StatelessWidget {
           width: 40,
           height: 40,
           decoration: BoxDecoration(
-            color: Color(color),
+            color: FolderColors.of(context, color.value),
             shape: BoxShape.circle,
             border: Border.all(
               color: selected
@@ -158,7 +158,7 @@ class _ColorDot extends StatelessWidget {
             ),
           ),
           child: selected
-              ? const Icon(Icons.check, size: 20, color: folderInk)
+              ? const Icon(Icons.check, size: 20, color: FolderColors.ink)
               : null,
         ),
       ),

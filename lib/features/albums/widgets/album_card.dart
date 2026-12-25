@@ -24,7 +24,7 @@ class AlbumCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final album = summary.album;
-    final color = Color(album.color);
+    final color = FolderColors.of(context, album.color);
     final latest = summary.latestPhoto;
     final now = ref.watch(CoreDeps.clock)();
 
@@ -55,7 +55,7 @@ class AlbumCard extends ConsumerWidget {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    color: folderInk,
+                    color: FolderColors.ink,
                   ),
                 ),
               ),
@@ -113,7 +113,7 @@ class _Timeline extends StatelessWidget {
     final due = summary.nextPhotoDue;
 
     return DefaultTextStyle.merge(
-      style: const TextStyle(color: folderInk),
+      style: const TextStyle(color: FolderColors.ink),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
@@ -121,7 +121,7 @@ class _Timeline extends StatelessWidget {
           Text(
             _countLabel(summary.photoCount),
             style: text.titleMedium?.copyWith(
-              color: folderInk,
+              color: FolderColors.ink,
               fontWeight: FontWeight.bold,
             ),
           ),

@@ -37,12 +37,12 @@ void main() {
     addTearDown(sub.close);
 
     container.read(provider.notifier)
-      ..selectColor(AlbumPalette.colors[1])
+      ..selectColor(AlbumPalette.colors[1].value)
       ..selectReminder(ReminderCadence.biweekly);
     final album = await container.read(provider.notifier).submit('Skin');
 
     expect(album!.name, 'Skin');
-    expect(album.color, AlbumPalette.colors[1]);
+    expect(album.color, AlbumPalette.colors[1].value);
     expect(album.reminder, ReminderCadence.biweekly);
     expect(container.read(provider).problem, isNull);
   });
@@ -51,7 +51,7 @@ void main() {
     final container = env.container();
     final existing = await container
         .read(DataDeps.albumRepository)
-        .create(name: 'Gym', color: AlbumPalette.colors[0]);
+        .create(name: 'Gym', color: AlbumPalette.colors[0].value);
     final provider = AlbumsDeps.form(existing);
     final sub = container.listen(provider, (_, _) {});
     addTearDown(sub.close);

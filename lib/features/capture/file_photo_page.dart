@@ -133,9 +133,10 @@ class _FilePhotoFormState extends ConsumerState<_FilePhotoForm> {
               ChoiceChip(
                 label: Text(summary.album.name),
                 selected: draft.albumId == summary.album.id,
-                selectedColor: Color(summary.album.color),
+                selectedColor: FolderColors.of(context, summary.album.color),
+                checkmarkColor: FolderColors.ink,
                 labelStyle: draft.albumId == summary.album.id
-                    ? const TextStyle(color: folderInk)
+                    ? const TextStyle(color: FolderColors.ink)
                     : null,
                 onSelected: (_) => controller.toggleAlbum(summary.album.id),
               ),

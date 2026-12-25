@@ -62,7 +62,7 @@ class PhotoTile extends ConsumerWidget {
               ),
             ),
             if (selecting) ...[
-              if (selected) ColoredBox(color: scheme.primary.withValues(alpha: .3)),
+              if (selected) ColoredBox(color: scheme.surface.withValues(alpha: .45)),
               PositionedDirectional(
                 top: 6,
                 start: 6,

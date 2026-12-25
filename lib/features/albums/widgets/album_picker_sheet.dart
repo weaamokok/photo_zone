@@ -49,10 +49,10 @@ class _AlbumPickerSheet extends ConsumerWidget {
               for (final album in albums)
                 ListTile(
                   leading: CircleAvatar(
-                    backgroundColor: Color(album.color),
+                    backgroundColor: FolderColors.of(context, album.color),
                     child: const Icon(
                       EneftyIcons.folder_2_outline,
-                      color: folderInk,
+                      color: FolderColors.ink,
                     ),
                   ),
                   title: Text(album.name),

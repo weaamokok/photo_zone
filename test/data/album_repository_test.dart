@@ -61,6 +61,25 @@ void main() {
     expect(byEmpty.nextPhotoDue, isNull);
   });
 
+  test('the photos peeking from a folder are the three latest taken', () async {
+    final album = await albums.create(name: 'Hair', color: 1);
+    Future<ProgressPhoto> add(int daysAgo) async => photos.addFromFile(
+          await env.tempPhoto('$daysAgo.jpg'),
+          albumId: album.id,
+          takenAt: testNow.subtract(Duration(days: daysAgo)),
+        );
+    final d10 = await add(10);
+    final d2 = await add(2);
+    final d5 = await add(5);
+    // Imported last, but taken first: it isn't one of the latest.
+    final d30 = await add(30);
+
+    final summary = (await albums.watchSummaries().first).single;
+
+    expect(summary.recentPhotos, [d2, d5, d10]);
+    expect(summary.firstPhoto, d30);
+  });
+
   test('newest album comes first', () async {
     final older = await albums.create(name: 'Older', color: 1);
     env.now = testNow.add(const Duration(days: 1));

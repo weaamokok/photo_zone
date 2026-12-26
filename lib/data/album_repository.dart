@@ -47,7 +47,9 @@ class AlbumRepository {
             album: entry.album,
             photoCount: entry.photos.length,
             firstPhoto: entry.photos.firstOrNull,
-            latestPhoto: entry.photos.lastOrNull,
+            recentPhotos: entry.photos.reversed
+                .take(AlbumSummary.recentCount)
+                .toList(),
           ),
       ];
     });

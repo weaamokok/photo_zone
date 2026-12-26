@@ -46,20 +46,27 @@ class Album {
   String toString() => 'Album($id, $name)';
 }
 
-/// An album with what its card needs: how many photos, and the bookends of
-/// its timeline.
+/// An album with what its card needs: how many photos, where the timeline
+/// started, and the latest few photos that peek out of the folder.
 class AlbumSummary {
   const AlbumSummary({
     required this.album,
     required this.photoCount,
     this.firstPhoto,
-    this.latestPhoto,
+    this.recentPhotos = const [],
   });
+
+  /// How many of the latest photos a summary carries.
+  static const recentCount = 3;
 
   final Album album;
   final int photoCount;
   final ProgressPhoto? firstPhoto;
-  final ProgressPhoto? latestPhoto;
+
+  /// Up to [recentCount] photos, newest first.
+  final List<ProgressPhoto> recentPhotos;
+
+  ProgressPhoto? get latestPhoto => recentPhotos.firstOrNull;
 
   /// When the next photo is due, or null without a reminder or any photo.
   DateTime? get nextPhotoDue {

@@ -7,6 +7,17 @@ Photo Zone keeps each progress in its own album (skin, gym, a balcony
 garden, a renovation) as a timeline, reminds you when the next photo is due,
 and helps you compare.
 
+<p align="center">
+  <img src="docs/screenshots/1_albums.png" width="200" alt="Albums as folders, with the latest photos peeking out">
+  <img src="docs/screenshots/5_camera.png" width="200" alt="The camera with the last photo faded over the preview">
+  <img src="docs/screenshots/3_compare.png" width="200" alt="Comparing the first and latest photo with a slider">
+</p>
+<p align="center">
+  <img src="docs/screenshots/2_album.png" width="200" alt="An album's timeline">
+  <img src="docs/screenshots/4_viewer.png" width="200" alt="A photo with its date and note">
+  <img src="docs/screenshots/6_albums_dark.png" width="200" alt="Albums in dark mode">
+</p>
+
 ## What it does today
 
 - **Albums as timelines.** Each album is a folder with a color, a photo count,
@@ -77,4 +88,12 @@ runs on a simulator or device with a fake camera and saves screenshots to
 ```sh
 flutter drive --driver=test_driver/integration_test.dart \
   --target=integration_test/flows_test.dart -d <device-id>
+```
+
+The screenshots above come from seeded albums with drawn photos (a growing
+plant, rising sourdough, hair growing out), never real ones:
+
+```sh
+flutter drive --driver=test_driver/integration_test.dart \
+  --target=integration_test/screenshots_test.dart -d <iOS simulator>
 ```

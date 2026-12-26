@@ -9,19 +9,25 @@ import '../../../domain/domain.dart';
 import 'album_form_sheet.dart';
 
 /// Lets the user pick an album, or create one on the spot.
-Future<Album?> pickAlbum(BuildContext context, {int? excludeAlbumId}) {
+Future<Album?> pickAlbum(
+  BuildContext context, {
+  String title = 'Move to album',
+  int? excludeAlbumId,
+}) {
   return showModalBottomSheet<Album>(
     context: context,
     useRootNavigator: true,
     showDragHandle: true,
     isScrollControlled: true,
-    builder: (_) => _AlbumPickerSheet(excludeAlbumId: excludeAlbumId),
+    builder: (_) =>
+        _AlbumPickerSheet(title: title, excludeAlbumId: excludeAlbumId),
   );
 }
 
 class _AlbumPickerSheet extends ConsumerWidget {
-  const _AlbumPickerSheet({this.excludeAlbumId});
+  const _AlbumPickerSheet({required this.title, this.excludeAlbumId});
 
+  final String title;
   final int? excludeAlbumId;
 
   @override
@@ -42,9 +48,9 @@ class _AlbumPickerSheet extends ConsumerWidget {
             shrinkWrap: true,
             padding: const EdgeInsets.only(bottom: 24),
             children: [
-              const Padding(
-                padding: EdgeInsets.fromLTRB(24, 0, 24, 12),
-                child: Text('Move to album', style: TextStyle(fontSize: 16)),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
+                child: Text(title, style: const TextStyle(fontSize: 16)),
               ),
               for (final album in albums)
                 ListTile(

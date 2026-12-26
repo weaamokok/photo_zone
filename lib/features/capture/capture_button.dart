@@ -5,17 +5,24 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/app_routes.dart';
 import '../../core/widgets/circular_icon.dart';
+import '../albums/widgets/album_picker_sheet.dart';
 import 'capture_deps.dart';
 import 'photo_source.dart';
 
 /// Adds a progress photo.
 ///
-/// Inside an album ([albumId] set) the photo goes straight into its timeline.
-/// Anywhere else it opens the screen to file it.
+/// The camera always shoots into an album, asking which one first when
+/// [albumId] isn't set. A photo from the library goes straight into the
+/// album's timeline, or anywhere else to the screen that files it.
 class CaptureButton extends ConsumerStatefulWidget {
-  const CaptureButton({super.key, this.albumId});
+  const CaptureButton({
+    super.key,
+    this.albumId,
+    this.look = CaptureLook.floating,
+  });
 
   final int? albumId;
+  final CaptureLook look;
 
   @override
   ConsumerState<CaptureButton> createState() => _CaptureButtonState();
@@ -46,6 +53,11 @@ class _CaptureButtonState extends ConsumerState<CaptureButton> {
     );
     if (source == null || !mounted) return;
 
+    if (source == CaptureSource.camera) {
+      await _openCamera();
+      return;
+    }
+
     setState(() => _busy = true);
     try {
       final photo = await ref
@@ -72,21 +84,81 @@ class _CaptureButtonState extends ConsumerState<CaptureButton> {
     }
   }
 
+  /// The camera lines up against an album's last photo, so it needs to know
+  /// the album before the shot rather than after.
+  Future<void> _openCamera() async {
+    var albumId = widget.albumId;
+    if (albumId == null) {
+      final album = await pickAlbum(context, title: 'Which progress is this?');
+      if (album == null || !mounted) return;
+      albumId = album.id;
+    }
+    // A message from the last photo would sit over the camera's controls.
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    await context.push(AppRoutes.camera(albumId));
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 8),
-      child: _busy
+    return switch (widget.look) {
+      CaptureLook.floating => Padding(
+          padding: const EdgeInsetsDirectional.only(end: 8),
+          child: _busy
+              ? const SizedBox.square(
+                  dimension: 56,
+                  child: Center(child: CircularProgressIndicator.adaptive()),
+                )
+              : CircularIcon(
+                  size: 56,
+                  icon: EneftyIcons.camera_outline,
+                  tooltip: _tooltip,
+                  color: Theme.of(context).colorScheme.primaryContainer,
+                  onTap: _capture,
+                ),
+        ),
+      CaptureLook.shutter => _Shutter(busy: _busy, onTap: _capture),
+    };
+  }
+}
+
+const _tooltip = 'Add a progress photo';
+
+/// How the capture button is drawn where it sits.
+enum CaptureLook {
+  /// A round button floating over a screen's content.
+  floating,
+
+  /// A raised shutter in the middle of the navigation bar.
+  shutter,
+}
+
+class _Shutter extends StatelessWidget {
+  const _Shutter({required this.busy, required this.onTap});
+
+  final bool busy;
+  final VoidCallback onTap;
+
+  static const size = 64.0;
+
+  @override
+  Widget build(BuildContext context) {
+    // The page color behind the ring hides the bar's edge it sits across,
+    // so it reads like the add button on the page.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: Theme.of(context).colorScheme.surface,
+      ),
+      child: busy
           ? const SizedBox.square(
-              dimension: 56,
+              dimension: size,
               child: Center(child: CircularProgressIndicator.adaptive()),
             )
           : CircularIcon(
-              size: 56,
+              size: size,
               icon: EneftyIcons.camera_outline,
-              tooltip: 'Add a progress photo',
-              color: Theme.of(context).colorScheme.primaryContainer,
-              onTap: _capture,
+              tooltip: _tooltip,
+              onTap: onTap,
             ),
     );
   }

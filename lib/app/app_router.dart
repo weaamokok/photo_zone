@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../core/widgets/state_message.dart';
 import '../domain/domain.dart';
 import '../features/albums/albums_page.dart';
+import '../features/camera/camera_page.dart';
 import '../features/capture/file_photo_page.dart';
 import '../features/compare/compare_controller.dart';
 import '../features/compare/compare_page.dart';
@@ -67,6 +68,14 @@ GoRouter buildAppRouter({String initialLocation = AppRoutes.albums}) {
                 afterId: int.tryParse(state.uri.queryParameters['after'] ?? ''),
               ),
             ),
+          null => const _NotFoundPage(),
+        },
+      ),
+      GoRoute(
+        path: '/camera/:albumId',
+        builder: (context, state) =>
+            switch (int.tryParse(state.pathParameters['albumId']!)) {
+          final albumId? => CameraPage(albumId: albumId),
           null => const _NotFoundPage(),
         },
       ),

@@ -11,18 +11,25 @@ and helps you compare.
 
 - **Albums as timelines.** Each album is a folder with a color, a photo count,
   the date it started and when the next photo is due.
-- **Capture straight into an album.** The camera inside an album adds to that
-  timeline. Anywhere else, a new photo goes to a short "file this photo"
-  screen: pick the album, fix the date (for photos imported from the library)
-  and add a note.
+- **A camera that lines you up.** The in-app camera fades the album's last
+  photo over the preview (with a slider for how strongly), so each photo
+  matches the pose, angle and distance of the one before. It adds a
+  rule-of-thirds grid, a 3 or 10 second timer, front and back lenses, and a
+  keep-or-retake step. Opened from anywhere, it asks which album first.
+- **Import from the library.** Inside an album a picked photo joins the
+  timeline; anywhere else it goes to a short "file this photo" screen: pick
+  the album, fix the date and add a note.
+- **Compare two photos** side by side or with a slider, first against
+  latest by default, or any two picked from the timeline.
 - **Reminder cadence per album:** none, daily, weekly, every two weeks or
   monthly.
 - **Viewer** with zoom, swipe, the photo's album, date and note.
 - **Select, move and delete** in any gallery.
 - Light and dark themes. Everything stays on the device.
 
-Next up: side-by-side and slider comparison, reminder notifications,
-Arabic and English with right-to-left layout.
+Next up: playing the whole timeline as a timelapse and saving it as a
+video, reminder notifications, Arabic and English with right-to-left
+layout.
 
 ## How it is built
 
@@ -32,6 +39,7 @@ Arabic and English with right-to-left layout.
 | `lib/core` | Drift database, `PhotoFileStore`, theme, shared widgets, `CoreDeps`. |
 | `lib/data` | `AlbumRepository` and `PhotoRepository`, which return live streams, plus `DataDeps`. |
 | `lib/features/*` | One folder per feature (albums, gallery, viewer, capture, shell), each with its own `*Deps` class. |
+| `lib/features/camera` | `CameraSession` hides the camera plugin behind one interface, so tests and the simulator use a stand-in. `ShotController` runs framing, the countdown and keep or retake. |
 | `lib/app` | The app widget, the router and `AppRoutes`. |
 
 A few decisions worth knowing:

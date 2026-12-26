@@ -11,6 +11,9 @@ import 'package:photo_zone_app/app/app.dart';
 import 'package:photo_zone_app/core/core_deps.dart';
 import 'package:photo_zone_app/core/database/app_database.dart';
 import 'package:photo_zone_app/features/capture/capture_deps.dart';
+import 'package:photo_zone_app/features/camera/camera_deps.dart';
+import 'package:photo_zone_app/features/camera/camera_options.dart';
+import 'package:photo_zone_app/features/camera/camera_session.dart';
 import 'package:photo_zone_app/features/capture/photo_source.dart';
 import 'package:photo_zone_app/features/compare/views/slider_view.dart';
 
@@ -51,6 +54,30 @@ class GeneratedPhotoSource extends PhotoSource {
   }
 }
 
+/// Stands in for the camera plugin, which has no camera on the simulator:
+/// the preview is a flat color and each shot is a freshly drawn image.
+class GeneratedCamera implements CameraSession {
+  GeneratedCamera(this.photos);
+
+  final GeneratedPhotoSource photos;
+
+  @override
+  List<CameraLens> get lenses => CameraLens.values;
+
+  @override
+  Future<void> start(CameraLens lens) async {}
+
+  @override
+  Widget preview() => const ColoredBox(color: Color(0xff8A9A8F));
+
+  @override
+  Future<File> takePicture() async =>
+      (await photos.pick(CaptureSource.camera))!;
+
+  @override
+  Future<void> dispose() async {}
+}
+
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -59,6 +86,7 @@ void main() {
     final db = AppDatabase(NativeDatabase.memory());
     final photosDir = Directory('${temp.path}/photos');
     final pickerDir = await Directory('${temp.path}/picker').create();
+    final source = GeneratedPhotoSource(pickerDir);
 
     // Screenshots are for reviewing the UI and are taken on iOS only: on the
     // Android emulator, converting the surface for capture crashes the
@@ -73,20 +101,33 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    Future<void> capture() async {
+    Future<void> openSource(String label) async {
       await tester.tap(find.byTooltip('Add a progress photo').last);
       await tester.pumpAndSettle();
-      await tapText('Take a photo');
-      await tester.pump(const Duration(seconds: 1));
+      await tapText(label);
+    }
+
+    Future<void> waitFor(Finder finder) async {
+      for (var i = 0; i < 50 && finder.evaluate().isEmpty; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       await tester.pumpAndSettle();
+    }
+
+    Future<void> shootAndKeep({String? shotName}) async {
+      await tester.tap(find.bySemanticsLabel('Take photo'));
+      await waitFor(find.text('Use photo'));
+      if (shotName != null) await shot(shotName);
+      await tapText('Use photo');
+      await waitFor(find.text('Added to the timeline'));
     }
 
     await tester.pumpWidget(ProviderScope(
       overrides: [
         CoreDeps.database.overrideWithValue(db),
         CoreDeps.photosDirectory.overrideWithValue(photosDir),
-        CaptureDeps.photoSource
-            .overrideWithValue(GeneratedPhotoSource(pickerDir)),
+        CaptureDeps.photoSource.overrideWithValue(source),
+        CameraDeps.session.overrideWith((ref) => GeneratedCamera(source)),
       ],
       child: const PhotoZoneApp(),
     ));
@@ -102,16 +143,25 @@ void main() {
     expect(find.text('Skin'), findsOneWidget);
     await shot('03_album_empty');
 
-    // Capture inside the album: photos go straight into its timeline.
-    await capture();
-    await capture();
-    expect(find.text('Added to the timeline'), findsWidgets);
+    // The camera inside the album: the first photo has nothing to line up
+    // against, the second shows the first one faded over the preview.
+    await openSource('Take a photo');
+    expect(find.textContaining('Your first photo'), findsOneWidget);
+    await shot('04a_camera_first');
+    await shootAndKeep(shotName: '04b_camera_review');
+    await openSource('Take a photo');
+    expect(find.text('Last photo'), findsOneWidget);
+    await tester.tap(find.text('No grid'));
+    await tester.pumpAndSettle();
+    await shot('04c_camera_ghost');
+    await shootAndKeep();
     await shot('04_album_two_photos');
 
-    // From the albums tab, a capture goes to the filing screen.
+    // From the albums tab, a library photo goes to the filing screen.
     await tester.pageBack();
     await tester.pumpAndSettle();
-    await capture();
+    await openSource('Choose from library');
+    await waitFor(find.text('File this photo'));
     expect(find.text('File this photo'), findsOneWidget);
     await tester.tap(find.widgetWithText(ChoiceChip, 'Skin'));
     await tester.pumpAndSettle();
@@ -169,9 +219,22 @@ void main() {
     expect(find.text('1 selected'), findsOneWidget);
     await shot('11_all_photos_selecting');
 
+    // The camera from the home screen asks which album first.
+    await tester.tap(find.byTooltip('Cancel selection'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Albums'));
+    await tester.pumpAndSettle();
+    await openSource('Take a photo');
+    expect(find.text('Which progress is this?'), findsOneWidget);
+    await shot('12_camera_pick_album');
+    await tapText('Skin');
+    await waitFor(find.text('Last photo'));
+    await shootAndKeep();
+    expect(find.text('3 photos'), findsOneWidget);
+
     // Stored files are real and outside the picker's directory.
     final stored = photosDir.listSync();
-    expect(stored, hasLength(2));
+    expect(stored, hasLength(3));
     expect(stored.every((f) => f.path.startsWith(photosDir.path)), isTrue);
 
     await tester.pumpWidget(const SizedBox());

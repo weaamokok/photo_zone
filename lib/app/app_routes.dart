@@ -25,6 +25,9 @@ abstract final class AppRoutes {
     ).toString();
   }
 
+  /// The in-app camera, taking the next photo for an album.
+  static String camera(int albumId) => '/camera/$albumId';
+
   /// Choose the album, date and note of a photo.
   static String filePhoto(int photoId) => '/file/$photoId';
 }

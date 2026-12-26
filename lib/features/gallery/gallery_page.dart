@@ -65,23 +65,31 @@ class GalleryPage extends ConsumerWidget {
                   AllPhotos() => const Text('All photos'),
                   UnsortedPhotos() => const Text('Needs an album'),
                   AlbumPhotos() => switch (album?.value) {
-                      final album? => AlbumTag(album: album),
-                      null => const SizedBox.shrink(),
-                    },
+                    final album? => AlbumTag(album: album),
+                    null => const SizedBox.shrink(),
+                  },
                 },
                 actions: [
-                  if (scope is AlbumPhotos && (photos.value?.length ?? 0) >= 2)
+                  if (scope is AlbumPhotos &&
+                      (photos.value?.length ?? 0) >= 2) ...[
+                    IconButton(
+                      icon: const Icon(EneftyIcons.play_circle_outline),
+                      tooltip: 'Play your progress',
+                      onPressed: () => context.push(AppRoutes.timelapse(scope)),
+                    ),
                     IconButton(
                       icon: const Icon(EneftyIcons.row_horizontal_outline),
                       tooltip: 'Compare',
                       onPressed: () => context.push(AppRoutes.compare(scope)),
                     ),
+                  ],
                   if (album?.value case final album?) _AlbumMenu(album: album),
                 ],
               ),
         floatingActionButton: switch (scope) {
-          AlbumPhotos(:final albumId) when !selecting =>
-            CaptureButton(albumId: albumId),
+          AlbumPhotos(:final albumId) when !selecting => CaptureButton(
+            albumId: albumId,
+          ),
           _ => null,
         },
         body: AsyncBody(
@@ -90,9 +98,10 @@ class GalleryPage extends ConsumerWidget {
           empty: StateMessage(
             icon: EneftyIcons.gallery_add_outline,
             message: switch (scope) {
-              AlbumPhotos() => 'Add your first photo to start the timeline. '
-                  'Take the next ones from the same spot and angle '
-                  'to see the change clearly.',
+              AlbumPhotos() =>
+                'Add your first photo to start the timeline. '
+                    'Take the next ones from the same spot and angle '
+                    'to see the change clearly.',
               UnsortedPhotos() => 'Every photo has an album.',
               AllPhotos() => 'No photos yet. Tap the camera to add one.',
             },
@@ -183,7 +192,9 @@ class _SelectionBar extends ConsumerWidget implements PreferredSizeWidget {
           onPressed: () async {
             final confirmed = await confirmDestructive(
               context,
-              title: count == 1 ? 'Delete this photo?' : 'Delete $count photos?',
+              title: count == 1
+                  ? 'Delete this photo?'
+                  : 'Delete $count photos?',
               message: 'They will be removed from Photo Zone for good.',
               confirmLabel: 'Delete',
             );
@@ -217,7 +228,8 @@ class _AlbumMenu extends ConsumerWidget {
             final confirmed = await confirmDestructive(
               context,
               title: 'Delete "${album.name}"?',
-              message: 'The album and every photo in it will be removed '
+              message:
+                  'The album and every photo in it will be removed '
                   'for good.',
               confirmLabel: 'Delete album',
             );

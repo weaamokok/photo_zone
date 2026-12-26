@@ -9,6 +9,7 @@ import '../features/camera/camera_page.dart';
 import '../features/capture/file_photo_page.dart';
 import '../features/compare/compare_controller.dart';
 import '../features/compare/compare_page.dart';
+import '../features/timelapse/timelapse_page.dart';
 import '../features/gallery/gallery_page.dart';
 import '../features/shell/shell_page.dart';
 import '../features/viewer/viewer_page.dart';
@@ -23,28 +24,32 @@ GoRouter buildAppRouter({String initialLocation = AppRoutes.albums}) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => ShellPage(shell: shell),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: AppRoutes.albums,
-              builder: (context, state) => const AlbumsPage(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: AppRoutes.allPhotos,
-              builder: (context, state) =>
-                  const GalleryPage(scope: PhotoScope.all),
-            ),
-          ]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.albums,
+                builder: (context, state) => const AlbumsPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.allPhotos,
+                builder: (context, state) =>
+                    const GalleryPage(scope: PhotoScope.all),
+              ),
+            ],
+          ),
         ],
       ),
       GoRoute(
         path: '/gallery/:scope',
         builder: (context, state) =>
             switch (PhotoScope.tryParse(state.pathParameters['scope']!)) {
-          final scope? => GalleryPage(scope: scope),
-          null => const _NotFoundPage(),
-        },
+              final scope? => GalleryPage(scope: scope),
+              null => const _NotFoundPage(),
+            },
       ),
       GoRoute(
         path: '/view/:scope/:photoId',
@@ -52,40 +57,51 @@ GoRouter buildAppRouter({String initialLocation = AppRoutes.albums}) {
           PhotoScope.tryParse(state.pathParameters['scope']!),
           int.tryParse(state.pathParameters['photoId']!),
         )) {
-          (final scope?, final photoId?) =>
-            ViewerPage(scope: scope, initialPhotoId: photoId),
+          (final scope?, final photoId?) => ViewerPage(
+            scope: scope,
+            initialPhotoId: photoId,
+          ),
           _ => const _NotFoundPage(),
         },
       ),
       GoRoute(
         path: '/compare/:scope',
-        builder: (context, state) =>
-            switch (PhotoScope.tryParse(state.pathParameters['scope']!)) {
+        builder: (context, state) => switch (PhotoScope.tryParse(
+          state.pathParameters['scope']!,
+        )) {
           final scope? => ComparePage(
-              request: CompareRequest(
-                scope,
-                beforeId: int.tryParse(state.uri.queryParameters['before'] ?? ''),
-                afterId: int.tryParse(state.uri.queryParameters['after'] ?? ''),
-              ),
+            request: CompareRequest(
+              scope,
+              beforeId: int.tryParse(state.uri.queryParameters['before'] ?? ''),
+              afterId: int.tryParse(state.uri.queryParameters['after'] ?? ''),
             ),
+          ),
           null => const _NotFoundPage(),
         },
+      ),
+      GoRoute(
+        path: '/play/:scope',
+        builder: (context, state) =>
+            switch (PhotoScope.tryParse(state.pathParameters['scope']!)) {
+              final scope? => TimelapsePage(scope: scope),
+              null => const _NotFoundPage(),
+            },
       ),
       GoRoute(
         path: '/camera/:albumId',
         builder: (context, state) =>
             switch (int.tryParse(state.pathParameters['albumId']!)) {
-          final albumId? => CameraPage(albumId: albumId),
-          null => const _NotFoundPage(),
-        },
+              final albumId? => CameraPage(albumId: albumId),
+              null => const _NotFoundPage(),
+            },
       ),
       GoRoute(
         path: '/file/:photoId',
         builder: (context, state) =>
             switch (int.tryParse(state.pathParameters['photoId']!)) {
-          final photoId? => FilePhotoPage(photoId: photoId),
-          null => const _NotFoundPage(),
-        },
+              final photoId? => FilePhotoPage(photoId: photoId),
+              null => const _NotFoundPage(),
+            },
       ),
     ],
   );

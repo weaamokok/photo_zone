@@ -21,7 +21,7 @@ class ComparePair {
     int? afterId,
   }) {
     if (photos.length < 2) return null;
-    final timeline = oldestFirst(photos);
+    final timeline = Timeline.oldestFirst(photos);
 
     ProgressPhoto? find(int? id) {
       if (id == null) return null;
@@ -41,13 +41,6 @@ class ComparePair {
     return ComparePair._(before, after);
   }
 
-  /// The timeline in the order it happened. Same-moment photos keep the
-  /// order they were added in.
-  static List<ProgressPhoto> oldestFirst(List<ProgressPhoto> photos) =>
-      [...photos]..sort((a, b) => _isLater(a, b) ? 1 : (_isLater(b, a) ? -1 : 0));
-
-  static bool _isLater(ProgressPhoto a, ProgressPhoto b) {
-    final byTime = a.takenAt.compareTo(b.takenAt);
-    return byTime != 0 ? byTime > 0 : a.id > b.id;
-  }
+  static bool _isLater(ProgressPhoto a, ProgressPhoto b) =>
+      Timeline.compare(a, b) > 0;
 }

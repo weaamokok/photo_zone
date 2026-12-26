@@ -7,6 +7,7 @@ import '../../core/core_deps.dart';
 import '../../core/format/dates.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/album_tag.dart';
+import '../../core/widgets/option_button.dart';
 import '../../core/widgets/state_message.dart';
 import '../../data/data_deps.dart';
 import '../../domain/domain.dart';
@@ -247,7 +248,7 @@ class _Controls extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _OptionButton(
+          OptionButton(
             icon: options.grid.icon,
             label: options.grid.label,
             onPressed: controller.cycleGrid,
@@ -256,7 +257,7 @@ class _Controls extends StatelessWidget {
             countingDown: phase is CountingDown,
             onPressed: ready ? controller.shoot : null,
           ),
-          _OptionButton(
+          OptionButton(
             icon: EneftyIcons.timer_outline,
             label: options.timer.label,
             onPressed: phase is Framing ? controller.cycleTimer : null,
@@ -274,37 +275,6 @@ class _Controls extends StatelessWidget {
         CameraPage._say(context, "Couldn't save that photo. Please try again.");
       }
     }
-  }
-}
-
-class _OptionButton extends StatelessWidget {
-  const _OptionButton({
-    required this.icon,
-    required this.label,
-    required this.onPressed,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 88,
-      child: TextButton(
-        style: TextButton.styleFrom(foregroundColor: Colors.white),
-        onPressed: onPressed,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon),
-            const SizedBox(height: 4),
-            Text(label, style: const TextStyle(fontSize: 12)),
-          ],
-        ),
-      ),
-    );
   }
 }
 

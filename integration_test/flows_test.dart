@@ -204,6 +204,31 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
+    // Play the timeline: it starts on its own, stamps each photo, and from a
+    // paused photo opens a comparison with the first.
+    await tester.tap(find.byTooltip('Play your progress'));
+    await tester.pumpAndSettle();
+    expect(find.text('Day 1'), findsWidgets);
+    await waitFor(find.text('2 of 2'));
+    await shot('09a_timelapse_playing');
+    await tester.tap(find.bySemanticsLabel('Pause'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Play'), findsOneWidget);
+    await tester.drag(find.byType(Slider), const Offset(400, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('2 of 2'), findsOneWidget);
+    await tester.tap(find.byTooltip('Speed'));
+    await tester.pumpAndSettle();
+    expect(find.text('2×'), findsOneWidget);
+    await tapText('Compare with Day 1');
+    expect(find.text('Same day'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('2 of 2'), findsOneWidget, reason: 'still paused where it was');
+    await shot('09b_timelapse_paused');
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+
     // Back home, the folder knows its timeline.
     await tester.pageBack();
     await tester.pumpAndSettle();

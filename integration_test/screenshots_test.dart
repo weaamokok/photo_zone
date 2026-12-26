@@ -244,6 +244,19 @@ void main() {
     await tester.pumpAndSettle();
     await shot('2_album');
 
+    await tester.tap(find.byTooltip('Play your progress'));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await shot('3a_timelapse_playing');
+    await tester.tap(find.bySemanticsLabel('Pause'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(Slider), const Offset(400, 0));
+    await tester.pumpAndSettle();
+    await shot('3b_timelapse_paused');
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+
     await tester.tap(find.byTooltip('Compare'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Slider'));

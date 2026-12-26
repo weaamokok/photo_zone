@@ -58,7 +58,7 @@ class ComparePage extends ConsumerWidget {
           request: request,
           state: state,
           pair: pair!,
-          timeline: ComparePair.oldestFirst(photos),
+          timeline: Timeline.oldestFirst(photos),
         ),
       ),
     );

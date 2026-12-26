@@ -32,15 +32,18 @@ and helps you compare.
   the album, fix the date and add a note.
 - **Compare two photos** side by side or with a slider, first against
   latest by default, or any two picked from the timeline.
+- **Play your progress.** Every photo in an album, oldest to latest, as a
+  flipbook stamped with how far in it is (Day 5, Week 6, Month 3). Pause,
+  scrub, change the speed, cut or fade between photos, and compare the one
+  you stopped on with the first.
 - **Reminder cadence per album:** none, daily, weekly, every two weeks or
   monthly.
 - **Viewer** with zoom, swipe, the photo's album, date and note.
 - **Select, move and delete** in any gallery.
 - Light and dark themes. Everything stays on the device.
 
-Next up: playing the whole timeline as a timelapse and saving it as a
-video, reminder notifications, Arabic and English with right-to-left
-layout.
+Next up: saving the timelapse as a video to share, reminder
+notifications, Arabic and English with right-to-left layout.
 
 ## How it is built
 

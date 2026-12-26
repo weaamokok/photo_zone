@@ -25,6 +25,9 @@ abstract final class AppRoutes {
     ).toString();
   }
 
+  /// Every photo in [scope], oldest to latest, played as a flipbook.
+  static String timelapse(PhotoScope scope) => '/play/${scope.segment}';
+
   /// The in-app camera, taking the next photo for an album.
   static String camera(int albumId) => '/camera/$albumId';
 
